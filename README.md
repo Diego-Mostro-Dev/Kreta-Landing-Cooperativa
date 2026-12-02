@@ -1,6 +1,25 @@
-# Getting Started with Create React Ap
+# Kreta Landing
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Landing de Kreta: producción audiovisual y fotografía en Rosario.
+
+## Configuración
+
+Copiá `.env.example` a `.env.local` y completá:
+
+- `REACT_APP_SITE_URL`: dominio público (sin barra final). Se usa para canonical, Open Graph y para generar `sitemap.xml` en el build.
+- `REACT_APP_EMAILJS_SERVICE_ID`, `REACT_APP_EMAILJS_TEMPLATE_ID`, `REACT_APP_EMAILJS_PUBLIC_KEY`: credenciales del formulario.
+
+En producción, `npm run build` genera `build/sitemap.xml` y `build/robots.txt` con URLs absolutas cuando `REACT_APP_SITE_URL` está definido (o cuando el host expone `URL` / `VERCEL_URL`).
+
+## Scripts
+
+- `npm start`: desarrollo.
+- `npm run build`: build de producción + sitemap.
+- `npm test`: tests de Create React App.
+
+---
+
+Este proyecto fue iniciado con [Create React App](https://github.com/facebook/create-react-app).
 
 ## Available Scripts
 

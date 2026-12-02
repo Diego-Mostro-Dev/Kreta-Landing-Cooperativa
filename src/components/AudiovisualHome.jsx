@@ -1,50 +1,53 @@
-import React, { useEffect, useState } from 'react';
-import '../assets/css/AudiovisualHome.css';
-import ShowAudiovisual from './ShowAudiovisual';
+import { useEffect, useState } from "react";
+import "../assets/css/AudiovisualHome.css";
+import ShowAudiovisual from "./ShowAudiovisual";
 
 export default function AudiovisualHome() {
   const [isVisible, setIsVisible] = useState(false);
-  const [show, setShow] = useState(false);
+  const [show, setShow] = useState(
+    () => typeof window !== "undefined" && window.innerWidth >= 1024,
+  );
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollY = window.scrollY;
-      const threshold = 180;
-      setIsVisible(scrollY > threshold);
-    };
- 
+    const handleScroll = () => setIsVisible(window.scrollY > 180);
     const handleResize = () => {
-      const screenWidth = window.innerWidth;
-      if (screenWidth > 992) {
-        setShow(true);
-      }
+      if (window.innerWidth >= 1024) setShow(true);
     };
 
-    window.addEventListener('scroll', handleScroll);
-    window.addEventListener('resize', handleResize);
-
-    handleResize(); // Llamar a handleResize una vez al inicio para establecer el valor inicial de show
+    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("resize", handleResize);
+    handleScroll();
 
     return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', handleResize);
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleResize);
     };
   }, []);
 
-  const handleClick = () => {
-    if (window.innerWidth <= 992) {
-      setShow(!show); // Cambiar el valor de show solo en pantallas pequeñas al hacer clic
-    }
-  };
-
   return (
-    <>
-      <div className={`containerav ${isVisible ? 'visible blur-in-expand' : ''}`} onClick={handleClick}>
-        <div className="audiovisual">
-          <h2>Audiovisual</h2>
-          <div className='texto-audiovisual'>{show && <ShowAudiovisual></ShowAudiovisual>}</div>
+    <section
+      className={`containerav ${isVisible ? "visible blur-in-expand" : ""}`}
+      aria-labelledby="audiovisual-home-title"
+    >
+      <div className="audiovisual">
+        <h2 id="audiovisual-home-title">Audiovisual</h2>
+        <button
+          type="button"
+          className="vermas-toggle"
+          aria-expanded={show}
+          aria-controls="detalle-audiovisual-home"
+          onClick={() => setShow((visible) => !visible)}
+        >
+          {show ? "Ver menos" : "Ver más"}
+        </button>
+        <div
+          id="detalle-audiovisual-home"
+          className="texto-audiovisual"
+          hidden={!show}
+        >
+          <ShowAudiovisual />
         </div>
       </div>
-    </>
+    </section>
   );
 }

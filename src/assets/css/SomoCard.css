@@ -1,77 +1,70 @@
-
-.wraper-card{
-    margin: 0 auto;
-    margin-bottom: 3em;
-    background-color: rgba(49, 162, 140, 0.65);
-    border-radius: 2em;
-    padding-top: 2em;
-    height: 50%;
-    max-width: 100%;
+.wraper-card {
+  max-width: 100%;
+  height: 50%;
+  margin: 0 auto 3em;
+  padding: 2em 0 1em;
+  border-radius: 2em;
+  background-color: rgba(49, 162, 140, 0.65);
 }
 
-.somosCard-container{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    
+.somosCard-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
-.imagen{
-    height: auto;
-    max-width: 90%;
-    margin: 0px auto;
-    border-radius: 2em;
+.imagen {
+  max-width: 90%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 2em;
 }
 
-.nombre{
-    font-size: 1.5em;
-    text-align: center;
-    color: #FFFFFF;
-    font-family: 'Mont-SemiBold';
-    margin-top: 1em;
-    margin-bottom: 1em;
+.nombre {
+  margin: 1em 0 0.25em;
+  color: #fff;
+  font-family: 'Mont-SemiBold', sans-serif;
+  font-size: 1.5em;
+  text-align: center;
 }
 
-.descripcion{
-    font-size: 1.1em;
-    text-align: center;
-    margin: 0 1em 1em  1em;
-    font-family: 'Mont-SemiBold';
-    color: #FFFFFF;
-}
-/*TABLET*/
-@media only screen and (min-width: 768px) and (max-width: 1023px){
-    .wraper-card{
-        max-width: 60%;
-    }
-    .descripcion{
-        font-family: 'Mont-SemiBold';
-        color: #FFFFFF;
-        margin: 1.2em;
-    }
-    .nombre{
-        font-family: 'Mont-SemiBold';
-    }
+.card-toggle {
+  min-height: 44px;
+  margin-bottom: 0.5em;
+  padding: 0.5rem 1rem;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  border-radius: 999px;
+  background: none;
+  color: #fff;
+  font-family: 'Mont-SemiBold', sans-serif;
+  cursor: pointer;
 }
 
-/*ESCRITORIO*/
-@media only screen and (min-width: 1024PX){
-    .wraper-card{
-        max-width: 80%;
-    }
-    .wraper-card:hover{
-        cursor: pointer;
-    }
+.descripcion {
+  margin: 0 1em 1em;
+  color: #fff;
+  font-family: 'Mont-SemiBold', sans-serif;
+  font-size: 1.1em;
+  text-align: center;
+}
 
-    .descripcion{
-        font-family: 'Mont-SemiBold';
-        color: #FFFFFF;
-        margin: 1.2em;
-        font-size: 1.5em;
-    }
-    .nombre{
-        font-family: 'Mont-SemiBold';
-        font-size: 1.8em;
-    }
+@media only screen and (min-width: 768px) and (max-width: 1023px) {
+  .wraper-card {
+    max-width: 60%;
+  }
+}
+
+@media only screen and (min-width: 1024px) {
+  .wraper-card {
+    max-width: 80%;
+  }
+
+  .descripcion {
+    font-size: 1.3em;
+  }
+
+  .nombre {
+    font-size: 1.8em;
+  }
 }

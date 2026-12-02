@@ -1,48 +1,49 @@
+import { useEffect, useState } from "react";
 import "../assets/css/FotografiaHome.css";
-import React, { useEffect, useState } from 'react'; 
 import ShowFotografia from "./ShowFotografia";
 
 export default function FotografiaHome() {
   const [isVisible, setIsVisible] = useState(false);
-  const [show, setShow] = useState(false);
+  const [show, setShow] = useState(
+    () => typeof window !== "undefined" && window.innerWidth >= 1024,
+  );
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollY = window.scrollY;
-      const threshold = 250;
-      setIsVisible(scrollY > threshold);
-    };
-
+    const handleScroll = () => setIsVisible(window.scrollY > 250);
     const handleResize = () => {
-      const screenWidth = window.innerWidth;
-      if (screenWidth > 992) {
-        setShow(true);
-      }
+      if (window.innerWidth >= 1024) setShow(true);
     };
 
-    window.addEventListener('scroll', handleScroll);
-    window.addEventListener('resize', handleResize);
-
-    handleResize();
+    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("resize", handleResize);
+    handleScroll();
 
     return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', handleResize);
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleResize);
     };
   }, []);
 
-  const handleClick = () => {
-    if (window.innerWidth <= 992) {
-      setShow(!show);
-    }
-  };
-
   return (
-    <div className={`containerfo ${isVisible ? 'visible blur-in-expand' : ''}`} onClick={handleClick}>
+    <section
+      className={`containerfo ${isVisible ? "visible blur-in-expand" : ""}`}
+      aria-labelledby="fotografia-home-title"
+    >
       <div className="fotografia">
-      <h2>Fotografía</h2>
-        <div>{show && <ShowFotografia></ShowFotografia>}</div>
+        <h2 id="fotografia-home-title">Fotografía</h2>
+        <button
+          type="button"
+          className="vermas-toggle"
+          aria-expanded={show}
+          aria-controls="detalle-fotografia-home"
+          onClick={() => setShow((visible) => !visible)}
+        >
+          {show ? "Ver menos" : "Ver más"}
+        </button>
+        <div id="detalle-fotografia-home" hidden={!show}>
+          <ShowFotografia />
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

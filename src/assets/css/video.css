@@ -1,29 +1,52 @@
-.video-container {
-    width: 100%;
-    height: 20em;
-    margin: 0px auto;
+.video {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 70vh;
+  overflow: hidden;
+  background-color: #000;
 }
 
-.video-container iframe,
-.video-thumbnail {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+.video__preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
 }
 
-.video-preview {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    cursor: pointer;
+.video__thumbnail {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.video-play-button {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    font-size: 60px;
-    color: white;
-    pointer-events: none;
+.video__iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  padding: 0.5rem 1rem;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  line-height: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.video__preview:hover .video__play,
+.video__preview:focus-visible .video__play {
+  background-color: var(--brand-red);
 }

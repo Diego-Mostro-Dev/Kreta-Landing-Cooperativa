@@ -1,52 +1,47 @@
 .ocultoF {
-    max-width: 90%;
-    margin: 1em auto; 
-    overflow: overlay;
-    padding-bottom: 3em;
+  max-width: 90%;
+  margin: 1em auto;
+  padding-bottom: 2em;
 }
 
 .texto {
-    margin: 1em;
-    text-align: center;
-    font-family: 'Mont-SemiBold';
-    font-size: 1.1em;
+  margin: 1em;
+  font-family: 'Mont-SemiBold', sans-serif;
+  font-size: clamp(1rem, 2vw, 1.25em);
+  text-align: center;
 }
 
 .vermas {
-    text-decoration: none;
-    color: #FFFFFF;
-    width: 1.5em;
-    text-align: center;
-    padding: 0.3em;
-    border-radius: 15px;
-    margin-bottom: 1.5em;
-    font-size: 1.3em;
-    font-family: 'Mont-SemiBold';
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5em;
+  min-height: 44px;
+  padding: 0.3em;
+  border-radius: 15px;
+  color: #fff;
+  font-family: 'Mont-SemiBold', sans-serif;
+  font-size: 1.3em;
+  text-decoration: none;
 }
 
-.icono-fotografia{
-    max-width: 20%;
+.icono-fotografia {
+  max-width: 70%;
 }
 
-
-/*TABLET*/
-@media only screen and (min-width: 768px) and (max-width: 1023px){
-    .icono-fotografia{
-        max-width: 15%;
-    }
+@media only screen and (min-width: 768px) {
+  .icono-fotografia {
+    max-width: 50%;
+  }
 }
 
+@media only screen and (min-width: 1024px) {
+  .icono-fotografia {
+    max-width: 42%;
+  }
 
-/*ESCRITORIO*/
-@media only screen and (min-width: 1024PX){
-    .texto {
-        font-size: 1.5em;
-    }
-    .icono-fotografia{
-        max-width: 8%;
-    }
-    .icono-fotografia:hover{
-        transform: scale(1.2);
-        transition: width 0.5s, height 0.5s;
-    }
+  .vermas:hover {
+    transform: scale(1.08);
+    transition: transform 0.3s ease;
+  }
 }

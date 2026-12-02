@@ -2,10 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './routes/App';
 import reportWebVitals from './reportWebVitals';
-
-// Aumentar el límite de los listeners de eventos
-// Puedes ajustar el número según sea necesario
-require('events').EventEmitter.defaultMaxListeners = 30;
+import './assets/css/global.css';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(

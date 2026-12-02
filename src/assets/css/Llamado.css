@@ -1,66 +1,46 @@
 .container-llamado {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    max-width: 100%;
-    background-color: rgba(105, 163, 212, 0.65);
-    padding-bottom: 1em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  padding: 0 1rem 1em;
+  background-color: rgba(105, 163, 212, 0.65);
 }
 
 .texto-llamado {
-    text-align: center;
-    max-width: 100%;
-    margin: 2em;
-    font-family: 'Mont-SemiBold';
-    color: #FFFFFF;
-    font-size: 1.1em;
+  max-width: 70ch;
+  margin: 2em auto;
+  color: #fff;
+  font-family: 'Mont-SemiBold', sans-serif;
+  font-size: clamp(1rem, 2vw, 1.25em);
+  text-align: center;
 }
 
 .Link-Contactanos {
-    text-decoration: none;
-    color: #FFFFFF;
-    width: 8em;
-    text-align: center;
-    padding: 0.3em;
-    font-family: 'Mont-Heavy';
-    font-size: 1em;
-    height: 2em;
-    margin-bottom: 1em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin-bottom: 1em;
+  padding: 0.3em;
+  color: #fff;
+  font-family: 'Mont-Heavy', sans-serif;
+  text-decoration: none;
 }
 
 .icono-contacto {
-    max-width: 30%;
-    padding-bottom: 1em;
+  width: clamp(4rem, 18vw, 8rem);
 }
 
-/*TABLET*/
-@media only screen and (min-width: 768px) and (max-width: 1023px) {
-    .Link-Contactanos {
-        margin-bottom: 3em;
-    }
+@media only screen and (min-width: 1024px) {
+  .Link-Contactanos {
+    margin-bottom: 3em;
+  }
 
-    .icono-contacto {
-        max-width: 50%;
-    }
-}
-
-/* ESCRITORIO */
-@media only screen and (min-width: 1024PX) {
-    .texto-llamado {
-        font-size: 1.5em;
-    }
-
-    .Link-Contactanos {
-        margin-bottom: 4em;
-    }
-
-    .icono-contacto {
-        max-width: 60%;
-    }
-
-    .icono-contacto:hover {
-        transform: scale(1.2);
-        transition: width 0.5s, height 0.5s;
-    }
+  .icono-contacto:hover {
+    transform: scale(1.08);
+    transition: transform 0.3s ease;
+  }
 }

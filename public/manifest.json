@@ -1,20 +1,21 @@
 {
   "short_name": "Kreta",
-  "name": "Kreta App",
+  "name": "Kreta | Producción audiovisual y fotografía",
   "icons": [
     {
-      "src": "Logo Kreta_Vertical.png",
+      "src": "icon-192.webp",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/webp"
     },
     {
-      "src": "Logo Kreta_Vertical.png",
+      "src": "icon-512.webp",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/webp"
     }
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "theme_color": "#31A28C",
+  "background_color": "#ffffff",
+  "lang": "es-AR"
 }

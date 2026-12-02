@@ -1,180 +1,106 @@
-.container-audiovisual-detalle{
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
-    align-items: center;
+.container-audiovisual-detalle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 1em;
+  padding: 1em 0;
+}
 
+.container-audiovisual-detalle.SPOTS {
+  background-color: rgba(239, 84, 70, 0.65);
+  color: #fff;
+  font-family: 'Mont-Black', sans-serif;
 }
-.container-audiovisual-detalle.SPOTS{
-    background-color: rgba(239, 84, 70, 0.65);
-    font-family: 'Mont-Black';
-    color: #FFFF;
-    margin-bottom: 1em;
-    padding-top: 1em;
+
+.container-audiovisual-detalle.INSTITUCIONALES {
+  background-color: rgba(102, 50, 135, 0.65);
+  color: #fff;
+  font-family: 'Mont-Black', sans-serif;
 }
-.container-audiovisual-detalle.SPOTS p{
-    font-family: 'Mont-SemiBold';
-    color: #FFFF;
+
+.container-audiovisual-detalle.AÉREAS {
+  background-color: rgba(105, 163, 212, 0.65);
+  color: #fff;
+  font-family: 'Mont-Black', sans-serif;
 }
-.container-audiovisual-detalle.INSTITUCIONALES{
-    background-color: rgba(102, 50, 135, 0.65);
-    font-family: 'Mont-Black';
-    color: #FFFF;
-    margin-bottom: 1em;
-    padding-top: 1em;
+
+.container-audiovisual-detalle.COBERTURAS {
+  background-color: rgba(252, 176, 62, 0.65);
+  color: #fff;
+  font-family: 'Mont-Black', sans-serif;
 }
-.container-audiovisual-detalle.INSTITUCIONALES p{
-    font-family: 'Mont-SemiBold';
-    color: #FFFF;
-} 
-.container-audiovisual-detalle.AÉREAS{
-    background-color: rgba(105, 163, 212, 0.65);
-    font-family: 'Mont-Black';
-    color: #FFFF;
-    margin-bottom: 1em;
-    padding-top: 1em;
+
+.container-audiovisual-detalle p {
+  color: #fff;
+  font-family: 'Mont-SemiBold', sans-serif;
 }
-.container-audiovisual-detalle.AÉREAS p{
-    font-family: 'Mont-SemiBold';
-    color: #FFFF;
-}
-.container-audiovisual-detalle.COBERTURAS{
-    background-color: rgba(252, 176, 62, 0.65);
-    font-family: 'Mont-Black';
-    color: #FFFF;
-    margin-bottom: 1em;
-    padding-top: 1em;
-}
-.container-audiovisual-detalle.COBERTURAS p{
-    font-family: 'Mont-SemiBold';
-    color: #FFFF;
+
+.wraper-audiovisual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: 1rem;
 }
 
 .video-audiovisual-detalle {
-    max-width: 90%;
-    overflow: hidden;
-    position: relative;
-    margin: 0 auto;
-    padding: 0;
-    margin-top: 10px;
-    margin-bottom: 10px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  position: relative;
+  width: min(100% - 2rem, 750px);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background-color: #000;
 }
 
-.reactplayer{
-    width: 100%;
-    height: auto;
-
+.video-audiovisual-detalle > div,
+.video-audiovisual-detalle .reactplayer {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
 }
 
-.titulo-audiovisual-detalle{
-    margin-top: 20px;
-    font-size: 1.5em;
-    text-align: center;
+.titulo-audiovisual-detalle {
+  margin: 0;
+  font-size: clamp(1.35rem, 3vw, 1.75em);
+  text-align: center;
 }
 
-.texto-audiovisual-detalle p{
-    margin: 20px;
-    text-align: center;
-    font-size: 1.1em;
-    font-family: 'Mont-SemiBold';
-}
-/*TABLET*/
-@media only screen and (min-width: 768px) and (max-width: 1023px){
-    .video-audiovisual-detalle {
-        max-width: 100%;
-        max-height: 80vh; 
-        overflow: hidden;
-        position: relative;
-        margin: 0 auto;
-        padding: 0;
-        margin-top: 10px;
-        margin-bottom: 10px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
-    .reactplayer{
-        width: 70%;
-        height: auto;
-
-    }
+.texto-audiovisual-detalle p {
+  max-width: 65ch;
+  margin: 1em auto;
+  padding: 0 1rem;
+  font-size: clamp(1rem, 2vw, 1.1em);
+  text-align: center;
 }
 
+@media only screen and (min-width: 1024px) {
+  .wraper-audiovisual {
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 2rem;
+    padding: 1rem 2rem;
+  }
 
-/*ESCRITORIO*/
-@media only screen and (min-width: 1024PX){
-    .wraper-audiovisual.SPOTS{
-        display: flex;
-        flex-direction: row;
-        justify-content: space-around;
-        align-items: center;
-    }
-    .wraper-audiovisual.INSTITUCIONALES{
-        display: flex;
-        flex-direction: row-reverse;
-        justify-content: space-around;
-        align-items: center;
-    }
-    .wraper-audiovisual.AÉREAS{
-        display: flex;
-        flex-direction: row;
-        justify-content: space-around;
-        align-items: center;
-    }
-    .wraper-audiovisual.COBERTURAS{
-        display: flex;
-        flex-direction: row-reverse;
-        justify-content: space-around;
-        align-items: center;
-    }
-    .video-audiovisual-detalle {
-        max-width: 50%;
-        max-height: 90vh; 
-        overflow: hidden;
-        position: relative;
-        margin: 0 auto;
-        padding: 0;
-        margin-top: 10px;
-        margin-bottom: 10px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
-    .video-audiovisual-detalle.AÉREAS {
-        max-width: 50%;
-        max-height: 100vh; 
-        overflow: hidden;
-        position: relative;
-        margin: 0 auto;
-        padding: 0;
-        margin-top: 10px;
-        margin-bottom: 10px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
-    .video-audiovisual-detalle.AÉREAS{
-        width: 200%;
-        height: 100%;
-    }
-    .video-audiovisual-detalle.INSTITUCIONALES{
-        width: 200%;
-        height: 100%;
-    }
-    .video-audiovisual-detalle.SPOTS{
-        width: 200%;
-        height: 100%;
-    }
-    .reactplayer{
-        width: 100%;
-        padding: 1em;
-        height: auto;
-    }
-    .texto-audiovisual-detalle p{
-        font-size: 1.5em;
-        padding: 1em;
-    }
+  .wraper-audiovisual.INSTITUCIONALES,
+  .wraper-audiovisual.COBERTURAS {
+    flex-direction: row-reverse;
+  }
+
+  .video-audiovisual-detalle {
+    width: 55%;
+  }
+
+  .texto-audiovisual-detalle {
+    width: 40%;
+  }
+
+  .texto-audiovisual-detalle p {
+    font-size: 1.2em;
+    text-align: left;
+  }
+
+  .titulo-audiovisual-detalle {
+    text-align: left;
+  }
 }

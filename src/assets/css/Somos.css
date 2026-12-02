@@ -1,25 +1,16 @@
 .titulo {
-    text-align: center;
-    font-family: 'Mont-Heavy';
-    font-size: 2em;
-    margin: 0.5em;
-    color: rgba(239, 84, 70, 0.7);
+  margin: 0.5em;
+  color: rgba(239, 84, 70, 0.7);
+  font-family: 'Mont-Heavy', sans-serif;
+  font-size: clamp(2rem, 5vw, 3em);
+  text-align: center;
 }
 
-/*ESCRITORIO*/
-@media only screen and (min-width: 1024PX) {
-    .bio {
-        display: flex;
-        justify-content: center;
-        align-items: flex-start;
-        flex-direction: row;
-    }
-
-    .titulo {
-        text-align: center;
-        font-family: 'Mont-Heavy';
-        font-size: 3em;
-        margin: 0.5em;
-        color: rgba(239, 84, 70, 0.7);
-    }
+@media only screen and (min-width: 1024px) {
+  .bio {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    flex-direction: row;
+  }
 }

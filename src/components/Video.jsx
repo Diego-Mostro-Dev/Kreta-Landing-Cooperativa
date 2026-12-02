@@ -3,32 +3,37 @@ import "../assets/css/video.css";
 
 export default function Video({ videoId }) {
   const [loaded, setLoaded] = useState(false);
-
   const thumbnail = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
 
   return (
-    <div className="video-container">
+    <section className="video" aria-label="Video de presentación de Kreta">
       {!loaded ? (
-        <div className="video-preview" onClick={() => setLoaded(true)}>
+        <button
+          type="button"
+          className="video__preview"
+          onClick={() => setLoaded(true)}
+          aria-label="Reproducir video de presentación de Kreta"
+        >
           <img
             src={thumbnail}
-            alt="Video preview"
-            className="video-thumbnail"
+            alt="Vista previa del video de presentación de Kreta"
+            className="video__thumbnail"
             fetchpriority="high"
           />
-          <div className="video-play-button">▶</div>
-        </div>
+          <span className="video__play" aria-hidden="true">
+            ▶
+          </span>
+        </button>
       ) : (
         <iframe
-          title="video"
-          width="100%"
-          height="100%"
+          title="Video de presentación de Kreta"
+          className="video__iframe"
           src={`https://www.youtube.com/embed/${videoId}?autoplay=1&controls=0&loop=1&rel=0`}
           frameBorder="0"
           allow="autoplay; encrypted-media"
           allowFullScreen
         ></iframe>
       )}
-    </div>
+    </section>
   );
 }

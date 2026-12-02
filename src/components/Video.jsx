@@ -3,7 +3,14 @@ import "../assets/css/video.css";
 
 export default function Video({ videoId }) {
   const [loaded, setLoaded] = useState(false);
-  const thumbnail = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+  const thumbnail = `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`;
+  const fallbackThumbnail = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+
+  const handleThumbnailError = (event) => {
+    if (event.currentTarget.dataset.fallback) return;
+    event.currentTarget.dataset.fallback = "true";
+    event.currentTarget.src = fallbackThumbnail;
+  };
 
   return (
     <section className="video" aria-label="Video de presentación de Kreta">
@@ -19,6 +26,7 @@ export default function Video({ videoId }) {
             alt="Vista previa del video de presentación de Kreta"
             className="video__thumbnail"
             fetchpriority="high"
+            onError={handleThumbnailError}
           />
           <span className="video__play" aria-hidden="true">
             <svg viewBox="0 0 12 14" focusable="false">

@@ -1,7 +1,7 @@
 import "../assets/css/DetalleAudiovisual.css";
 import ReactPlayer from "react-player";
 
-export default function DetalleAudiovisual({ titulo, video, texto }) {
+export default function DetalleAudiovisual({ titulo, video, poster, texto }) {
   return (
     <article className={`container-audiovisual-detalle ${titulo}`}>
       <div className={`wraper-audiovisual ${titulo}`}>
@@ -13,7 +13,7 @@ export default function DetalleAudiovisual({ titulo, video, texto }) {
             height="100%"
             controls
             playsinline
-            config={{ file: { attributes: { preload: "metadata" } } }}
+            config={{ file: { attributes: { preload: "none", poster } } }}
           />
         </div>
         <div className="texto-audiovisual-detalle">

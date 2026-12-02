@@ -15,6 +15,7 @@ export default function Audiovisual() {
       key={data.titulo}
       titulo={data.titulo}
       video={data.video}
+      poster={data.poster}
       texto={data.texto}
     />
   ));

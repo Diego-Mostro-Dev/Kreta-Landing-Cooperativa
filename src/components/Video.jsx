@@ -21,7 +21,9 @@ export default function Video({ videoId }) {
             fetchpriority="high"
           />
           <span className="video__play" aria-hidden="true">
-            ▶
+            <svg viewBox="0 0 12 14" focusable="false">
+              <path d="M0 0 12 7 0 14Z" />
+            </svg>
           </span>
         </button>
       ) : (

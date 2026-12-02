@@ -36,17 +36,30 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  padding: 0.5rem 1rem;
+  display: grid;
+  place-items: center;
+  width: clamp(3.5rem, 8vw, 5rem);
+  height: clamp(3.5rem, 8vw, 5rem);
+  padding: 0;
   border-radius: 50%;
   background-color: rgba(0, 0, 0, 0.55);
   color: #fff;
-  font-size: clamp(2.5rem, 8vw, 5rem);
-  line-height: 1;
+  font-size: 0;
+  line-height: 0;
   transform: translate(-50%, -50%);
   pointer-events: none;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.video__play svg {
+  width: 34%;
+  height: auto;
+  fill: currentColor;
+  transform: translateX(6%);
 }
 
 .video__preview:hover .video__play,
 .video__preview:focus-visible .video__play {
   background-color: var(--brand-red);
+  transform: translate(-50%, -50%) scale(1.06);
 }

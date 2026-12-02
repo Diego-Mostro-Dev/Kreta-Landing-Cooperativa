@@ -53,6 +53,13 @@ export default function Formulario() {
       </div>
 
       <form ref={form} onSubmit={sendEmail} className="formulario">
+        <input type="hidden" name="source" value="Kreta Landing" />
+        <input
+          type="hidden"
+          name="page_url"
+          value={typeof window !== "undefined" ? window.location.href : ""}
+        />
+
         <label htmlFor="user_name">Nombre</label>
         <input
           id="user_name"
